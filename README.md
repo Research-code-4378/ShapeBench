@@ -62,7 +62,7 @@
 
 #### CERAS — Commercial Aircraft
 - **Geometry:** CERAS (Common European Research Aircraft) reference configuration
-- **Solver:** [FAST-OAD](https://fast-oad.readthedocs.io/) — multidisciplinary aircraft sizing and performance tool
+- **Solver:** [FAST-OAD](https://fast-oad.readthedocs.io/) CeRAS MDA (`environments/CERAS`); 6 continuous, 2 discrete, 2 categorical variables, 0.05 < static margin < 0.10; CERASNet data-generation and training scripts in `environments/CERAS/surrogate`
 - **Tasks (1):** Fuel mass minimization
 
 #### CCA Drone
