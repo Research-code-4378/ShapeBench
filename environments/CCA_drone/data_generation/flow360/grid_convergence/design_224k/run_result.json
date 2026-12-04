@@ -1,0 +1,15 @@
+{
+  "submitted_at": "2026-04-16T19:48:45.291136+00:00",
+  "job_name": "healed_wall_2xBL_cca_224k",
+  "stl_file": "design_224k/552k_cca_224k.stl",
+  "params_file": "design_224k/params.json",
+  "surface_mesh_id": "sm-3d9dacdf-37dd-43cb-943a-bdc194a4843a",
+  "volume_mesh_id": "vm-060f809b-b919-4aff-b6fc-49c68554b4d9",
+  "sweep_variable": "alpha",
+  "cases": [
+    {
+      "case_id": "case-8d191511-9d9a-488a-a678-3d5dbb075151",
+      "alpha": 5.0
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "dihedral_angle": 2.8849790425268913,
+  "max_wing_blend": 966.5763522064121,
+  "inlet_angle_1": 12.974166481246398,
+  "inlet_angle_2": 0.04573129521288782,
+  "wing_position": 0.5094843674294183,
+  "rear_point_x": 4756.827005554808,
+  "inlet_location": 0.5390248142173597,
+  "naca_code": 4412.0,
+  "fore_top_angle": 4.254191024777583,
+  "aft_top_angle": 21.436733000569006,
+  "top_height_aft": 137.8852666966294,
+  "bottom_height_aft": 149.3014622786641,
+  "wing_span": 7407.324822920638,
+  "rear_tail_offset": 1585.0554963881768,
+  "root_chord": 2640.9488445074394,
+  "tail_root_chord": 1047.584043659218,
+  "velocity_magnitude": 65.81283394591776,
+  "alpha": 3.632230949680878,
+  "altitude_m": 4104.181968846029,
+  "stl_path": "COCOANet/case_34/design_34.stl"
+}

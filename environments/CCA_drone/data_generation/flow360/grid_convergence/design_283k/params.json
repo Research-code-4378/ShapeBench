@@ -1,0 +1,30 @@
+{
+  "job_name": "healed_wall_2xBL_cca_283k",
+  "length_unit": "mm",
+  "max_steps": 3500,
+  "use_wall_function": true,
+  "volume_mesh_params": {
+    "boundary_layer_growth_rate": 1.2,
+    "boundary_layer_first_layer_thickness": 3.29662e-05
+  },
+  "velocity_magnitude": 170.15,
+  "alpha": 5.0,
+  "beta": 0.0,
+  "altitude_m": 0.0,
+  "reference_geometry": {
+    "moment_center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "moment_length": 1.0,
+    "area": 1.0
+  },
+  "sweep_schema": {
+    "variable": "alpha",
+    "values": [
+      5.0
+    ],
+    "unit": "fl.u.deg"
+  }
+}

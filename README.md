@@ -46,10 +46,10 @@
 - **High fidelity:** Panel method + CFD (`environments/vortexnet/high_fidelity_cfd`)
 
 #### SuperSonic Transport Aircraft — VLM-based Transport
-- **Geometry:** Supersonic transport configuration parameterized via VLM planform variables
-- **Solver:** VLM (Vortex Lattice Method) — run for 80 iterations per evaluation
-- **Tasks (~21):** Single-point L/D at multiple Mach/AoA combinations (M1.2–1.8), multipoint drag reduction, constrained L/D with CL floors, subsonic cruise objectives
-- **Note:** VLM capped at 80 iterations per call to benchmark method comparison while limiting exploitation of the VLM model
+- **Geometry:** Supersonic transport (fuselage, wing, tail, optional canard); 3 boolean (cranked wing, T-tail, canard) + 6 continuous planform variables
+- **Solver:** SUAVE VLM (`environments/STA`); STANet data-generation and training scripts in `environments/STA/surrogate`
+- **Tasks (21):** Single-point L/D at multiple Mach/AoA combinations (M1.2–1.8), multipoint drag reduction, constrained L/D with CL targets
+- **Note:** each optimizer run is limited to 80 evaluations
 
 ---
 
@@ -66,8 +66,8 @@
 - **Tasks (1):** Fuel mass minimization
 
 #### CCA Drone
-- **Geometry:** CCA drone airframe configuration
-- **Solver:** Aerodynamic surrogate
+- **Geometry:** 16-parameter nTop CCA airframe
+- **Solver:** COCOANet Transolver surrogate ([dataset + model](https://huggingface.co/datasets/ShapeBench/COCOANet)); nTop geometry, MeshLib healing and Flow360 RANS data pipeline, grid convergence and CFD verification in `environments/CCA_drone/data_generation`
 - **Tasks (1):** L/D ratio maximization
 
 ---
@@ -109,8 +109,8 @@ ShapeBench/
 │   ├── DrivAer_Star/      # Automotive (DrivAer*, OpenFOAM)
 │   ├── CERAS/             # Commercial aircraft (FAST-OAD)
 │   ├── CCA_drone/         # CCA drone
-│   ├── vortexnet/         # Delta wing (VortexNet VLM)
-│   ├── vlm_3d/            # Supersonic transport (VLM)
+│   ├── vlm_3d/            # Delta wing (VortexNet VLM)
+│   ├── STA/               # Supersonic transport (SUAVE VLM)
 │   ├── High_Fidelity/     # High-fidelity CFD wrappers
 │   └── fenics_2d/         # FEniCS 2D Navier-Stokes
 ├── frameworks/            # Optimization method implementations

@@ -1,0 +1,10 @@
+{
+  "case_id": "case-ca4fd6c1-a9ec-4fa6-9113-cbfec03db576",
+  "force_coefficients": {
+    "CL": 9.8220290328777,
+    "CD": 0.561990091671587,
+    "CMy": -39.5762985978203,
+    "CFz": 9.83363391091242
+  },
+  "volume_elements": 7090993
+}

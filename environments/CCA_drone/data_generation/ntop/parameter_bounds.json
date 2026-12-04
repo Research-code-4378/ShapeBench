@@ -1,0 +1,117 @@
+{
+    "description": "CCA Drone Parameter Bounds\n\nPresented in 7/17 webinar\n\nAntonsen 2025",
+    "primary_parameters": [
+        {
+            "name": "Dihedral angle",
+            "type": "real",
+            "units": "deg",
+            "lower": 0.25,
+            "upper": 15
+        },
+        {
+            "name": "Max Wing Blend",
+            "type": "real",
+            "units": "mm",
+            "lower": 25,
+            "upper": 1000
+        },
+        {
+            "name": "Inlet Angle 1",
+            "type": "real",
+            "units": "deg",
+            "lower": 0,
+            "upper": 45
+        },
+        {
+            "name": "Inlet Angle 2",
+            "type": "real",
+            "units": "deg",
+            "lower": 0,
+            "upper": 10
+        },
+        {
+            "name": "Wing Position",
+            "type": "real",
+            "lower": 0.22,
+            "upper": 0.51
+        },
+        {
+            "name": "Rear Point",
+            "type": "point",
+            "units": "mm",
+            "note": "Only X varies, Y and Z fixed at 0",
+            "lower": [4500, 0, 0],
+            "upper": [7500, 0, 0]
+        }
+    ],
+    "secondary_parameters": [
+        {
+            "name": "Inlet Location",
+            "type": "real",
+            "lower": 0.2,
+            "upper": 0.6
+        },
+        {
+            "name": "NACA 4-digit code",
+            "type": "discrete",
+            "options": ["1412", "0012", "2408", "4412"] 
+        },
+        {
+            "name": "Fore Top Angle",
+            "type": "real",
+            "units": "deg",
+            "lower": 0,
+            "upper": 10
+        },
+        {
+            "name": "Aft Top Angle",
+            "type": "real",
+            "units": "deg",
+            "lower": 12,
+            "upper": 32.5
+        },
+        {
+            "name": "Top Height Aft",
+            "type": "real",
+            "units": "mm",
+            "lower": 36,
+            "upper": 220
+        },
+        {
+            "name": "Bottom Height Aft",
+            "type": "real",
+            "units": "mm",
+            "lower": 38,
+            "upper": 208
+        },
+        {
+            "name": "Wing span",
+            "type": "real",
+            "units": "mm",
+            "lower": 6500,
+            "upper": 20000
+        },
+        {
+            "name": "Rear tail offset",
+            "type": "real",
+            "units": "mm",
+            "lower": 992,
+            "upper": 1770
+        },
+        {
+            "name": "Root Chord",
+            "type": "real",
+            "units": "mm",
+            "lower": 1431.0,
+            "upper": 2700.0
+        },
+        {
+            "name": "Tail Root chord",
+            "type": "real",
+            "units": "mm",
+            "lower": 800,
+            "upper": 1200
+        }
+    ],
+    "n_samples": 2500
+}
