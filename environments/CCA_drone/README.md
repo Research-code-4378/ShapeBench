@@ -83,13 +83,3 @@ are the Flow360 inputs (V = 50 m/s, α = 4°, h = 500 m, actual reference area a
 method's final design. `validation/final_designs_fullmesh_vs_cfd.txt` compares the full-mesh
 surrogate with these Flow360 results; `validation/surrogate_vs_cfd/` compares surrogate and CFD
 fields on held-out dataset cases.
-
-## Provenance notes
-
-- The production nTop file used during optimisation (`CCA_generation_fixed_552k.ntop`) was not
-  recovered; `CCA_dataset_generation_fixed.ntop` exposes the identical 16 inputs and STL output.
-- `generate_flight_params.py` reimplements the flight-condition sampling from the paper
-  definition; the exact conditions used for every dataset run are in `dataset_samples.csv` on Hugging Face.
-- The surrogate training scripts are not included; training followed the Neural-Solver-Library
-  Transolver setup (model hyper-parameters in `environment._load_model`), with the train/test
-  tensors and normalisation stats published on Hugging Face.

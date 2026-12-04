@@ -1,7 +1,7 @@
 """Evaluate design JSONs with the CERAS env + fuel_mass reward.
 
-If a design has a sibling best_result.json (archived results in best_rewards/), the archived
-reward / fuel_mass_kg / static_margin are printed next to the reproduced values.
+If a design has a sibling best_result.json (benchmark results in best_rewards/), the reference
+reward / fuel_mass_kg / static_margin are printed next to the evaluated values.
 
     python -m environments.CERAS.evaluate design.json [more.json ...] --out_dir runs/eval --workers 4
 """
@@ -33,15 +33,15 @@ def main():
 
     rows = []
     for (design, case_dir), (reward, metrics, feedback) in zip(jobs, outputs):
-        archived_path = os.path.join(os.path.dirname(design), 'best_result.json')
-        archived = json.load(open(archived_path)) if os.path.exists(archived_path) else {}
+        ref_path = os.path.join(os.path.dirname(design), 'best_result.json')
+        reference = json.load(open(ref_path)) if os.path.exists(ref_path) else {}
         rows.append({'design': design, 'case_dir': case_dir, 'reward': reward,
                      'fuel_mass_kg': metrics['fuel_mass'], 'static_margin': metrics['static_margin'],
                      'feedback': feedback,
-                     'archived': {k: archived[k] for k in ('reward', 'fuel_mass_kg', 'static_margin')
-                                  if k in archived}})
-        a = rows[-1]['archived']
-        print(f"{design}\n  reproduced: reward={reward:.2f}  {feedback}\n  archived:   {a}")
+                     'reference': {k: reference[k] for k in ('reward', 'fuel_mass_kg', 'static_margin')
+                                  if k in reference}})
+        a = rows[-1]['reference']
+        print(f"{design}\n  evaluated: reward={reward:.2f}  {feedback}\n  reference: {a}")
     with open(os.path.join(args.out_dir, 'evaluation.json'), 'w') as f:
         json.dump(rows, f, indent=2)
 
