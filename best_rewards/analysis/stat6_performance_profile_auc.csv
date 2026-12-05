@@ -1,9 +1,10 @@
 ,AUC
-CMA-ES,0.7563
-BO,0.6012
-GA,0.528
-LLM (v3),0.4096
-L-BFGS-B,0.3054
-Shinka,0.2336
-OpenEvolve,0.1812
-Islands (GA),0.005
+PSO,1.0
+Islands (GA),0.84
+BO,0.7199
+ShapeEvolve,0.6083
+L-BFGS-B,0.5558
+GA,0.5004
+Shinka,0.431
+CMA-ES,0.4189
+OpenEvolve,0.2813

@@ -1,20 +1,22 @@
 Method A,Method B,W-stat,p-value,Significant (p<0.05),Better method
-BO,OpenEvolve,149.0,0.0,True,BO
-BO,L-BFGS-B,579.0,0.0002,True,BO
-CMA-ES,L-BFGS-B,0.0,0.0005,True,CMA-ES
-GA,OpenEvolve,429.0,0.0069,True,GA
-GA,L-BFGS-B,774.0,0.0095,True,GA
-L-BFGS-B,OpenEvolve,481.0,0.0243,True,L-BFGS-B
-BO,CMA-ES,28.0,0.0691,False,CMA-ES
-BO,LLM (v3),1284.0,0.1064,False,BO
-GA,LLM (v3),927.0,0.1328,False,GA
-OpenEvolve,Shinka,301.0,0.1461,False,Shinka
-GA,Shinka,304.0,0.1578,False,GA
-L-BFGS-B,LLM (v3),908.5,0.2081,False,LLM (v3)
-BO,Shinka,321.0,0.2315,False,BO
-CMA-ES,GA,30.0,0.2787,False,CMA-ES
-CMA-ES,LLM (v3),39.0,0.3967,False,LLM (v3)
-LLM (v3),OpenEvolve,683.0,0.6084,False,LLM (v3)
-BO,GA,1065.0,0.6437,False,BO
-L-BFGS-B,Shinka,376.5,0.6525,False,L-BFGS-B
-LLM (v3),Shinka,407.0,0.9735,False,LLM (v3)
+BO,CMA-ES,82.0,0.0,True,BO
+OpenEvolve,ShapeEvolve,829.0,0.0,True,ShapeEvolve
+L-BFGS-B,OpenEvolve,812.0,0.0,True,L-BFGS-B
+BO,OpenEvolve,620.0,0.0,True,BO
+CMA-ES,ShapeEvolve,86.0,0.0001,True,ShapeEvolve
+ShapeEvolve,Shinka,544.0,0.0006,True,ShapeEvolve
+OpenEvolve,Shinka,331.0,0.0007,True,Shinka
+BO,GA,1300.0,0.004,True,BO
+BO,Shinka,858.5,0.0043,True,BO
+CMA-ES,GA,197.0,0.0071,True,GA
+L-BFGS-B,Shinka,776.5,0.0235,True,L-BFGS-B
+GA,ShapeEvolve,1264.0,0.0297,True,ShapeEvolve
+GA,OpenEvolve,1310.0,0.0341,True,GA
+CMA-ES,Shinka,105.0,0.0731,False,Shinka
+CMA-ES,L-BFGS-B,331.0,0.0851,False,L-BFGS-B
+BO,ShapeEvolve,1860.0,0.0872,False,BO
+BO,L-BFGS-B,1709.0,0.094,False,BO
+GA,L-BFGS-B,1937.5,0.3414,False,L-BFGS-B
+GA,Shinka,1001.0,0.7942,False,Shinka
+L-BFGS-B,ShapeEvolve,2049.5,0.8632,False,ShapeEvolve
+CMA-ES,OpenEvolve,169.0,0.8687,False,OpenEvolve

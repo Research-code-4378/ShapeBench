@@ -1,9 +1,10 @@
 method,avg_rank
-CMA-ES,1.632
-BO,2.602
-GA,2.736
-LLM (v3),2.964
-Shinka,3.475
-L-BFGS-B,3.7
-OpenEvolve,4.093
+PSO,1.0
+BO,2.723
+ShapeEvolve,2.99
+L-BFGS-B,3.054
+GA,3.447
+Shinka,3.697
+OpenEvolve,4.087
+CMA-ES,4.318
 Islands (GA),5.0

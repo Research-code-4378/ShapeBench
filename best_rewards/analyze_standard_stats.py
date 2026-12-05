@@ -17,7 +17,7 @@ from scipy.stats import friedmanchisquare, wilcoxon
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path("/scratch/ShapeEvolve/best_rewards")
+ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "analysis"
 OUT.mkdir(exist_ok=True)
 

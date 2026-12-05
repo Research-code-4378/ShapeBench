@@ -1,2 +1,4 @@
 Method A,Method B,Rank A,Rank B,Delta
-GA,OpenEvolve,2.736,4.093,1.375
+L-BFGS-B,Shinka,3.054,3.697,0.862
+L-BFGS-B,OpenEvolve,3.054,4.087,1.116
+BO,OpenEvolve,2.723,4.087,0.971

@@ -2,7 +2,7 @@
 
 ![Median rank trajectory of each optimizer over relative evaluation budget across ShapeBench environments](best_rewards/plots/ranks_geometry/ALL__median_raw_rank_all7.png)
 
-**ShapeBench** is an open benchmark for aerodynamic shape optimization (ASO), comprising **103 tasks** across 8 environments, 3 geometry classes, and 7 optimization methods.
+**ShapeBench** is an open benchmark for aerodynamic shape optimization (ASO), comprising **102 tasks** across 7 environments, 3 geometry classes, and 7 optimization methods.
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Stat | Value |
 |---|---|
-| Total tasks | 103 |
-| Environments | 8 |
-| Geometry types | 2D airfoil · 3D wing · BWB aircraft · automotive · supersonic transport · drone |
+| Total tasks | 102 |
+| Environments | 7 |
+| Geometry types | 2D airfoil · 3D wing · BWB aircraft · automotive · supersonic transport |
 | Surrogate types | Neural network · VLM · FAST-OAD |
 | High-fidelity solvers | Flow360 · FEniCS · VortexNet CFD |
 | Optimization methods | 7 |
@@ -65,11 +65,6 @@
 - **Solver:** [FAST-OAD](https://fast-oad.readthedocs.io/) CeRAS MDA (`environments/CERAS`); 6 continuous, 2 discrete, 2 categorical variables, 0.05 < static margin < 0.10; CERASNet data-generation and training scripts in `environments/CERAS/surrogate`
 - **Tasks (1):** Fuel mass minimization
 
-#### CCA Drone
-- **Geometry:** 16-parameter nTop CCA airframe
-- **Solver:** COCOANet Transolver surrogate ([dataset + model](https://huggingface.co/datasets/ShapeBench/COCOANet)); nTop geometry, MeshLib healing and Flow360 RANS data pipeline, grid convergence and CFD verification in `environments/CCA_drone/data_generation`
-- **Tasks (1):** L/D ratio maximization
-
 ---
 
 ### Automotive Aerodynamics
@@ -108,7 +103,6 @@ ShapeBench/
 │   ├── BlendedNet/        # Blended wing body (BlendedNet)
 │   ├── DrivAer_Star/      # Automotive (DrivAer*, OpenFOAM)
 │   ├── CERAS/             # Commercial aircraft (FAST-OAD)
-│   ├── CCA_drone/         # CCA drone
 │   ├── vlm_3d/            # Delta wing (VortexNet VLM)
 │   ├── STA/               # Supersonic transport (SUAVE VLM)
 │   ├── High_Fidelity/     # High-fidelity CFD wrappers
