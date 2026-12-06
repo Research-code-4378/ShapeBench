@@ -25,7 +25,7 @@ mkdir -p "$OUTDIR"
 echo "Starting attempt ${ATTEMPT} ..."
 
 python "$REPO/run_benchmark.py" \
-    --framework v3_dynamic_optimizer \
+    --framework ShapeEvolve \
     --environment DrivAer_Star \
     --reward cd_only \
     --iterations 1000 \

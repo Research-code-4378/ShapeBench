@@ -29,6 +29,13 @@ _env_format_context = None
 _llm_backend = None
 _image_analyzer = None
 
+_designer_model = 'gemini-2.5-flash'
+
+
+def set_designer_model(name: str):
+    global _designer_model
+    _designer_model = name
+
 
 def set_env_format_context(fn):
     global _env_format_context
@@ -80,7 +87,7 @@ def extract_structured_response(text: str) -> Tuple[Optional[str], Optional[str]
 def get_gemini_response(system_prompt, user_prompt, images=None,
                          temperature=1.0, return_full=False):
     try:
-        model = genai.GenerativeModel('gemini-3-flash-preview',
+        model = genai.GenerativeModel(_designer_model,
                                        system_instruction=system_prompt)
         content = [user_prompt] + (list(images) if images else [])
         cfg = genai.types.GenerationConfig(temperature=temperature)

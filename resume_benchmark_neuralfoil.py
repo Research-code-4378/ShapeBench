@@ -50,7 +50,7 @@ from frameworks.core.database import update_database, empty_database, load_datab
 
 
 def _normalize_framework(value):
-    """Accept either framework name (v2_batch) or path (.../frameworks/v2_batch)."""
+    """Accept either framework name (ShapeEvolve) or path (.../frameworks/ShapeEvolve)."""
     if not value:
         return value
     return os.path.basename(os.path.normpath(value))

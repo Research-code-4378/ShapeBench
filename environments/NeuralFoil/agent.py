@@ -34,7 +34,7 @@ except ImportError:
 _env_format_context = None
 _llm_backend = None
 _image_analyzer = None
-_designer_model = 'gemini-3-flash-preview'
+_designer_model = 'gemini-2.5-flash'
 
 
 def set_env_format_context(fn):

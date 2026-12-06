@@ -167,7 +167,7 @@ def run_simulation_analysis(
     try:
         # Initialize model
         model = genai.GenerativeModel(
-            'gemini-3-pro-preview',
+            'gemini-2.5-flash',
             system_instruction=system_prompt
         )
         

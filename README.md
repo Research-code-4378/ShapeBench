@@ -88,8 +88,8 @@ ShapeBench evaluates **7 methods**, covering classical numerical optimizers, evo
 | **CMA-ES** | Classical | Covariance Matrix Adaptation Evolution Strategy — derivative-free optimizer well-suited to continuous parameter spaces. See `frameworks/cmaes/` |
 | **GA** | Classical | Genetic Algorithm / Particle Swarm Optimization — population-based search with crossover and mutation. See `frameworks/GA/` |
 | **L-BFGS-B** | Classical | Limited-memory BFGS with box constraints — quasi-Newton gradient-free closure. See `frameworks/lbfgsb/` |
-| **OpenEvolve adapter** | LLM-based | [OpenEvolve](https://github.com/codelion/optillm) MAP-Elites + LLM — LLM proposes full parameter rewrites with diversity-promoting feature grid. See `frameworks/openevolve_adapter/` |
-| **ShinkaEvolve adapter** | LLM-based | [ShinkaEvolve](https://github.com/Shinka-AI/ShinkaEvolve) LLM optimizer — alternative LLM-based search strategy. See `frameworks/shinka_adapter/` |
+| **OpenEvolve adapter** | LLM-based | [OpenEvolve](https://github.com/codelion/openevolve) MAP-Elites + LLM — LLM proposes full rewrites of the design JSON, clipped to the parameter bounds. See `frameworks/openevolve_adapter/` |
+| **ShinkaEvolve adapter** | LLM-based | [ShinkaEvolve](https://github.com/SakanaAI/ShinkaEvolve) — LLM evolves a design-sampling program scored by its batch-best reward. See `frameworks/shinka_adapter/` |
 
 ---
 

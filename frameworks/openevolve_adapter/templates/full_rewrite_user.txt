@@ -1,0 +1,24 @@
+# Current Design Information
+- Fitness: {fitness_score}
+- Feature coordinates: {feature_coords}
+- Focus areas: {improvement_areas}
+
+{artifacts}
+
+# Design Evolution History
+{evolution_history}
+
+# Current Design
+```{language}
+{current_program}
+```
+
+# Task
+Propose a new design that improves the FITNESS SCORE.
+The system maintains diversity across these dimensions: {feature_dimensions}
+Different designs with similar fitness but different features are valuable.
+Briefly explain your reasoning, then give the complete new design.
+
+```{language}
+// your new design JSON here (no comments in the actual output)
+```

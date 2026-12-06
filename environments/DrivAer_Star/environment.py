@@ -325,6 +325,10 @@ class DrivAerStarEnvironment(BaseEnvironment):
         path = os.path.join(output_dir, f'{name}.json')
         return save_design_json(path, params)
 
+    def set_designer_model(self, name: str):
+        from . import agent
+        agent.set_designer_model(name)
+
     def set_llm_backend(self, backend, image_analyzer=None):
         from . import agent
         agent.set_llm_backend(backend, image_analyzer)

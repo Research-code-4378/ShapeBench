@@ -16,7 +16,7 @@ source /scratch/ShapeEvolve/slurm_jobs/total_drag_constrained/_common.sh
 for REWARD in shapebench_5_total_drag_constrained; do
   for attempt in $(seq 1 10); do
     launch "run_v3_flash2_5_${REWARD}_attempt_${attempt}_n2000" \
-      --framework v3_dynamic_optimizer \
+      --framework ShapeEvolve \
       --reward "$REWARD" \
       --iterations 200 \
       --batch_size 10 \

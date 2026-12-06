@@ -1,7 +1,7 @@
-"""TTT-Discovery: ShapeEvolve's framework loop + Tinker RL updates.
+"""TTT-Discovery: ShapeEvolve's single-design LLM loop + Tinker RL updates.
 
-ShapeEvolve's framework drives the entire loop (sampling, prompts, gaussian,
-simulation). Only the LLM backend is swapped from Gemini → Tinker for RL
+Each rollout samples a parent + inspirations (power-law), asks the environment's
+designer for one design and simulates it. Only the LLM backend is swapped from Gemini → Tinker for RL
 training. After each epoch (groups_per_batch * group_size rollouts), a
 batch RL gradient update is applied to the Tinker-hosted model.
 """
@@ -46,6 +46,7 @@ from ttt_discover.tinker_utils.completers import TokensWithLogprobs
 from ttt_discover.tinker_utils.misc_utils import get_last_checkpoint
 
 from Test_Time_Discovery.training import tinker_backend
+from frameworks.core.sampling import powerlaw_sample_parent_and_inspiration
 
 logger = logging.getLogger(__name__)
 
@@ -53,9 +54,6 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-
-def _load_framework(name):
-    return importlib.import_module(f"frameworks.{name}.run")
 
 def _load_environment_class(name):
     mod = importlib.import_module(f"environments.{name}.environment")
@@ -67,7 +65,7 @@ def _load_environment_class(name):
     raise RuntimeError(f"No BaseEnvironment subclass in environments.{name}.environment")
 
 
-def _init_results_csv(path, framework_name):
+def _init_results_csv(path):
     with open(path, 'w') as f:
         f.write('iteration,epoch,group,rollout,reward,best_reward,elapsed_s\n')
 
@@ -93,17 +91,39 @@ def _write_debug(debug_dir, iteration, epoch, group, rollout, reward, elapsed, h
         f.write(json.dumps(entry) + "\n")
 
 
+def _generate_design(parent_entry, inspirations, output_dir, iteration_nb, action,
+                     environment, debug=False):
+    llm_context = []
+    if parent_entry is not None:
+        llm_context.append(environment.build_context_entry(parent_entry))
+    if inspirations is not None:
+        for insp in inspirations:
+            ctx = environment.build_context_entry(insp)
+            ctx['images'] = []
+            llm_context.append(ctx)
+
+    name = f"design_{iteration_nb}"
+    os.makedirs(output_dir, exist_ok=True)
+    debug_dir = os.path.join(output_dir, name, 'context') if debug else None
+    parent_path = parent_entry[0] if parent_entry is not None else None
+
+    return environment.run_llm_action(
+        action, llm_context, output_dir, name=name,
+        debug_dir=debug_dir, parent_path=parent_path,
+    )
+
+
 def _do_single_rollout(
     database, iteration_nb, output_dir, n_inspirations, action,
-    environment, fw_module, update_database_fn, alpha=3.0, debug=False,
+    environment, update_database_fn, alpha=3.0, debug=False,
 ):
-    """Run a single rollout using the framework's native loop."""
+    """Run a single rollout: power-law parent sampling, one LLM design, simulate."""
     t0 = time.time()
     try:
-        parent, inspirations = fw_module.powerlaw_sample_parent_and_inspiration(
+        parent, inspirations = powerlaw_sample_parent_and_inspiration(
             database, n_inspirations, alpha=alpha)
 
-        x = fw_module._generate_design(
+        x = _generate_design(
             parent, inspirations, os.path.join(output_dir, 'designs'),
             iteration_nb, action, environment, debug=debug)
 
@@ -140,7 +160,6 @@ def main():
     parser = argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument('--config', type=str, default=None)
     parser.add_argument('--environment', type=str, required=True)
-    parser.add_argument('--framework', type=str, required=True)
     parser.add_argument('--output-dir', type=str, default=None)
     parser.add_argument('--model-name', type=str, default='openai/gpt-oss-120b')
     parser.add_argument('--local-model-path', type=str, default=None)
@@ -187,7 +206,6 @@ def main():
     args, extra_argv = parser.parse_known_args(argv)
 
     env_name = args.environment
-    fw_name = args.framework
     output_dir = args.output_dir or os.path.join(
         str(REPO_ROOT), 'environments', env_name, 'results', 'test_time_discovery')
     output_dir = os.path.join(str(REPO_ROOT), output_dir) if not os.path.isabs(output_dir) else output_dir
@@ -196,7 +214,6 @@ def main():
     total_iters = args.num_epochs * args.groups_per_batch * args.group_size
     print("=" * 60)
     print(f"  TTT-Discovery")
-    print(f"  Framework:   {fw_name}")
     print(f"  Environment: {env_name}")
     print(f"  Output:      {output_dir}")
     print(f"  Model:       {args.model_name}")
@@ -220,8 +237,7 @@ def main():
     with open(os.path.join(output_dir, 'run_config.json'), 'w') as f:
         json.dump(run_config, f, indent=2)
 
-    # --- Load framework & environment ---
-    fw_module = _load_framework(fw_name)
+    # --- Load environment ---
     env_class = _load_environment_class(env_name)
 
     # Parse extra args (env-specific like --mach, --re, --alpha, etc.)
@@ -314,7 +330,7 @@ def main():
         iteration += 1
         print(f"Resuming from iteration {iteration}, best_reward={best_reward:.4f}")
     else:
-        _init_results_csv(csv_path, fw_name)
+        _init_results_csv(csv_path)
 
     # --- Main training loop ---
     executor = ThreadPoolExecutor(max_workers=1)
@@ -340,8 +356,7 @@ def main():
                     _do_single_rollout,
                     database, iteration,
                     output_dir, current_inspirations,
-                    'gaussain', environment, fw_module,
-                    update_database_fn,
+                    'gaussain', environment, update_database_fn,
                     alpha=args.pw_alpha, debug=args.debug,
                 )
                 database, reward, dt = future.result()

@@ -70,7 +70,7 @@ def _check_precision(params: dict, min_dp: int) -> list[str]:
 
 
 def _call_llm(system_prompt: str, user_prompt: str) -> dict:
-    model = genai.GenerativeModel('gemini-3-flash-preview', system_instruction=system_prompt)
+    model = genai.GenerativeModel('gemini-2.5-flash', system_instruction=system_prompt)
     cfg = genai.types.GenerationConfig(temperature=1.0)
     response = model.generate_content([user_prompt], generation_config=cfg)
     text = response.text

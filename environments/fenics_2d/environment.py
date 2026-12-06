@@ -175,6 +175,10 @@ class FEniCS2DEnvironment(BaseEnvironment):
             'images': parent_images,
         }
 
+    def set_designer_model(self, name: str):
+        from . import agent
+        agent.set_designer_model(name)
+
     def get_prompt_blocks(self) -> dict:
         reward_pb = self.reward.get_prompt_blocks()
         if reward_pb is not None:

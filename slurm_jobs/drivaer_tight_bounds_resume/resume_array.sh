@@ -23,7 +23,7 @@ OUTDIR=$REPO/environments/DrivAer_Star/results/run_v3_dynamic_optimizer_cd_only_
 echo "Resuming attempt ${ATTEMPT} from $(python3 -c "import json; print(json.load(open('$OUTDIR/checkpoint.json'))['last_completed_iter'])" 2>/dev/null || echo 'unknown') ..."
 
 python "$REPO/run_benchmark.py" \
-    --framework v3_dynamic_optimizer \
+    --framework ShapeEvolve \
     --environment DrivAer_Star \
     --reward cd_only \
     --iterations 1000 \

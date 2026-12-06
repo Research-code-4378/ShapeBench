@@ -88,7 +88,7 @@ def get_gemini_response(
 ):
     try:
         model = genai.GenerativeModel(
-            'gemini-3-pro-preview',
+            _designer_model,
             system_instruction=system_prompt
         )
         content = [user_prompt] + (list(images) if images else [])
@@ -260,6 +260,13 @@ def run_llm_action(
 
 # The framework injects the env's format_context via _env_format_context.
 _env_format_context = None
+
+_designer_model = 'gemini-2.5-flash'
+
+
+def set_designer_model(name: str):
+    global _designer_model
+    _designer_model = name
 
 
 def set_env_format_context(fn):

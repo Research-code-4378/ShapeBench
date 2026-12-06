@@ -1,6 +1,6 @@
 """Context formatting and response instruction blocks for fenics_2d.
 
-format_context accepts an optional scratchpad string (used by frameworks/v2).
+format_context accepts an optional scratchpad string (used by frameworks/ShapeEvolve).
 When scratchpad is empty (default), output is identical to the original behaviour.
 """
 
@@ -47,7 +47,7 @@ def format_context(context: List[Dict], scratchpad: str = "") -> str:
 
     Args:
         context:    List of design dicts with at minimum 'vector', 'reward', 'ranking'.
-        scratchpad: Optional accumulated parameter-geometry knowledge (v2 framework).
+        scratchpad: Optional accumulated parameter-geometry knowledge (ShapeEvolve).
                     When empty the scratchpad section is omitted entirely.
     """
     if not context:

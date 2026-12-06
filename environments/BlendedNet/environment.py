@@ -342,6 +342,10 @@ class BlendedNetEnvironment(BaseEnvironment):
             params = json.load(f)
         return np.array([float(params[k]) for k in CONTINUOUS_KEYS])
 
+    def set_designer_model(self, name: str):
+        from . import agent
+        agent.set_designer_model(name)
+
     def set_llm_backend(self, backend, image_analyzer=None):
         from . import agent
         agent.set_llm_backend(backend, image_analyzer)

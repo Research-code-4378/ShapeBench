@@ -13,6 +13,13 @@ _env_format_context = None
 _llm_backend = None
 _image_analyzer = None
 
+_designer_model = 'gemini-2.5-flash'
+
+
+def set_designer_model(name: str):
+    global _designer_model
+    _designer_model = name
+
 
 def _init_genai():
     global genai
@@ -64,7 +71,7 @@ def _call_llm(system_prompt: str, user_prompt: str, images: List[Any], temperatu
         text, _tokens, _logprobs = _llm_backend(system_prompt, user_prompt, temperature)
         return text
     _init_genai()
-    model = genai.GenerativeModel('gemini-3-flash-preview', system_instruction=system_prompt)
+    model = genai.GenerativeModel(_designer_model, system_instruction=system_prompt)
     response = model.generate_content([user_prompt] + list(images),
                                       generation_config=genai.types.GenerationConfig(temperature=temperature))
     return response.text

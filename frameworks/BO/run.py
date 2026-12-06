@@ -4,7 +4,7 @@ Uses scikit-optimize (skopt) as the GP surrogate. One design is evaluated per
 iteration. The GP is updated after each evaluation and the acquisition function
 (EI by default) suggests the next point.
 
-CSV format matches v3_dynamic_optimizer so results are directly comparable in
+CSV format matches ShapeEvolve so results are directly comparable in
 animate_neuralfoil_comparison_eval_axis.py.
 """
 

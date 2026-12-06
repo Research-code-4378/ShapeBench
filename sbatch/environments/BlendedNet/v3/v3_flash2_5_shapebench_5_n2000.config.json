@@ -1,5 +1,5 @@
 {
-  "framework": "v3_dynamic_optimizer",
+  "framework": "ShapeEvolve",
   "environment": "BlendedNet",
   "reward": "shapebench_5",
   "action": "gaussain",

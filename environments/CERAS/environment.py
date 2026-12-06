@@ -54,6 +54,10 @@ class CERASEnvironment(BaseEnvironment):
         return agent.run_llm_action_ceras(
             action, context_entries, output_dir, name=name, debug_dir=debug_dir)
 
+    def set_designer_model(self, name: str):
+        from . import agent
+        agent.set_designer_model(name)
+
     def set_llm_backend(self, backend, image_analyzer=None):
         from . import agent
         agent.set_llm_backend(backend, image_analyzer)
